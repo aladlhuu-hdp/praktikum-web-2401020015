@@ -166,9 +166,9 @@ Route::get('/mahasiswa/{id}/edit', function (int $id) {
     } catch (\Throwable $error) {
         report($error);
 
-        return response(
-            'Data tidak dapat dibaca. Periksa koneksi dan query.',
-            500
+        return redirect()->route('mahasiswa.index')->with(
+            'gagal',
+            'Data gagal dibuka untuk diubah.'
         );
     }
 })->whereNumber('id')->name('mahasiswa.edit');
