@@ -8,8 +8,12 @@
     <h1>Login Praktikum</h1>
     <form method="POST" action="{{ route('login.proses') }}">
         @csrf
-        <p>Email <input type="email" name="email" value="{{ old('email') }}"></p>
-        <p>Kata sandi <input type="password" name="password"></p>
+        <p>
+            Email <input type="email" name="email" value="{{ old('email') }}">
+        </p>
+        <p>
+            Kata sandi <input type="password" name="password">
+        </p>
         @error('email')
             <p>{{ $message }}</p>
         @enderror

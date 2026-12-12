@@ -10,11 +10,19 @@ use Illuminate\Http\RedirectResponse;
 
 class LoginController extends Controller
 {
+    /**
+     * Tampilkan form login
+     * GET /login
+     */
     public function show(): View
     {
         return view('auth.login');
     }
 
+    /**
+     * Proses login
+     * POST /login
+     */
     public function login(Request $request): RedirectResponse
     {
         $data = $request->validate([
@@ -31,6 +39,10 @@ class LoginController extends Controller
                      ->onlyInput('email');
     }
 
+    /**
+     * Proses logout
+     * POST /logout
+     */
     public function logout(Request $request): RedirectResponse
     {
         Auth::logout();
